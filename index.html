@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuis Shinobi — Jalan Sang Bayangan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="fx-canvas"></canvas>
+
+<div class="floaters">
+  <span class="leaf">🍃</span>
+  <span class="leaf">🍃</span>
+  <span class="leaf">🍥</span>
+  <span class="leaf">🍃</span>
+  <span class="leaf">⚡</span>
+  <span class="leaf">🍃</span>
+</div>
+
+<div class="app">
+
+  <!-- ===== LAYAR AWAL ===== -->
+  <section id="start-screen" class="screen active">
+    <div class="card">
+      <div class="banner">
+        <div class="mascot" id="mascot-start">🦊</div>
+        <div class="rank-tag">MISI RAHASIA</div>
+      </div>
+      <h1 class="title-jp">KUIS <span>SHINOBI</span></h1>
+      <p class="subtitle">Buktikan kecerdasanmu, calon shinobi! Jawab 10 pertanyaan sebelum <b>chakra</b> habis dan naikkan pangkatmu dari Genin menuju Master Bayangan.</p>
+
+      <ul class="info-list">
+        <li><span class="ic">🥷</span> 10 misi (soal) pilihan ganda</li>
+        <li><span class="ic">🔥</span> Chakra 15 detik tiap misi</li>
+        <li><span class="ic">🎖️</span> Naik pangkat sesuai skor akhir</li>
+      </ul>
+
+      <button id="start-btn" class="btn primary">
+        <span>Mulai Misi</span>
+        <span class="btn-shine"></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== LAYAR KUIS ===== -->
+  <section id="quiz-screen" class="screen">
+    <div class="card quiz-card" id="quiz-card">
+
+      <div class="quiz-top">
+        <div class="progress-info">
+          <span id="question-number">MISI 1 / 10</span>
+          <span class="combo-badge" id="combo-badge">🔥 Combo x0</span>
+          <span id="score-live">⭐ 0</span>
+        </div>
+        <div class="progress-bar-track">
+          <div id="progress-bar-fill" class="progress-bar-fill"></div>
+        </div>
+      </div>
+
+      <div class="chakra-wrap">
+        <div class="chakra-label">
+          <span>⚡ CHAKRA</span>
+          <span id="timer-text">15</span>
+        </div>
+        <div class="chakra-track">
+          <div id="chakra-fill" class="chakra-fill"></div>
+        </div>
+      </div>
+
+      <div class="mascot-row">
+        <div id="mascot-quiz" class="mascot small">🦊</div>
+        <div id="mascot-bubble" class="mascot-bubble">Ayo, tunjukkan kemampuanmu!</div>
+      </div>
+
+      <h2 id="question-text">Pertanyaan akan muncul di sini</h2>
+
+      <div id="options-container" class="options-container"></div>
+
+      <div class="quiz-footer">
+        <span id="feedback-text" class="feedback-text"></span>
+        <button id="next-btn" class="btn primary small-btn" disabled>Lanjut ➜</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== LAYAR HASIL AKHIR ===== -->
+  <section id="result-screen" class="screen">
+    <div class="card">
+      <div class="banner">
+        <div id="result-mascot" class="mascot">🦊</div>
+        <div class="rank-tag" id="rank-tag">PANGKAT: GENIN</div>
+      </div>
+      <h1 class="title-jp">MISI <span>SELESAI</span></h1>
+      <p id="result-message" class="subtitle">Berikut hasil perjalanan ninja-mu</p>
+
+      <div class="score-circle">
+        <span id="final-score">0</span>
+        <span class="score-total">/ 10 misi</span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box correct">
+          <span id="stat-correct" class="stat-number">0</span>
+          <span class="stat-label">Berhasil</span>
+        </div>
+        <div class="stat-box wrong">
+          <span id="stat-wrong" class="stat-number">0</span>
+          <span class="stat-label">Gagal</span>
+        </div>
+        <div class="stat-box time">
+          <span id="stat-time" class="stat-number">0s</span>
+          <span class="stat-label">Rata²/Misi</span>
+        </div>
+      </div>
+
+      <button id="restart-btn" class="btn primary">
+        <span>Ulangi Misi</span>
+        <span class="btn-shine"></span>
+      </button>
+    </div>
+  </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
